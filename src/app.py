@@ -38,6 +38,45 @@ activities = {
         "schedule": "Mondays, Wednesdays, Fridays, 2:00 PM - 3:00 PM",
         "max_participants": 30,
         "participants": ["john@mergington.edu", "olivia@mergington.edu"]
+    },
+    # Actividades deportivas
+    "Basketball": {
+        "description": "Team sport focusing on basketball skills and competition",
+        "schedule": "Mondays and Wednesdays, 4:00 PM - 5:30 PM",
+        "max_participants": 15,
+        "participants": ["james@mergington.edu"]
+    },
+    "Tennis": {
+        "description": "Learn tennis techniques and practice on the court",
+        "schedule": "Tuesdays and Thursdays, 4:00 PM - 5:00 PM",
+        "max_participants": 10,
+        "participants": ["sarah@mergington.edu", "alex@mergington.edu"]
+    },
+    # Actividades artísticas
+    "Theater Club": {
+        "description": "Explore dramatic arts, acting, and stage performance",
+        "schedule": "Wednesdays, 3:30 PM - 5:00 PM",
+        "max_participants": 25,
+        "participants": ["isabella@mergington.edu"]
+    },
+    "Art Class": {
+        "description": "Learn painting, drawing, and other visual arts techniques",
+        "schedule": "Fridays, 4:00 PM - 5:30 PM",
+        "max_participants": 18,
+        "participants": ["lucas@mergington.edu", "mia@mergington.edu"]
+    },
+    # Actividades intelectuales
+    "Debate Club": {
+        "description": "Develop argumentation skills and participate in debate competitions",
+        "schedule": "Thursdays, 3:30 PM - 4:45 PM",
+        "max_participants": 16,
+        "participants": ["ethan@mergington.edu", "grace@mergington.edu"]
+    },
+    "Science Club": {
+        "description": "Explore scientific experiments and develop research projects",
+        "schedule": "Mondays, 3:30 PM - 4:45 PM",
+        "max_participants": 22,
+        "participants": ["noah@mergington.edu"]
     }
 }
 
@@ -54,14 +93,18 @@ def get_activities():
 
 @app.post("/activities/{activity_name}/signup")
 def signup_for_activity(activity_name: str, email: str):
-    """Sign up a student for an activity"""
-    # Validate activity exists
+    """Inscribe a un estudiante en una actividad"""
+    # Validar que la actividad exista
     if activity_name not in activities:
-        raise HTTPException(status_code=404, detail="Activity not found")
+        raise HTTPException(status_code=404, detail="Actividad no encontrada")
 
-    # Get the specific activity
+    # Obtener la actividad
     activity = activities[activity_name]
 
-    # Add student
+    # Validar que el estudiante no esté ya inscrito
+    if email in activity["participants"]:
+        raise HTTPException(status_code=400, detail="El estudiante ya está inscrito")
+
+    # Agregar estudiante
     activity["participants"].append(email)
-    return {"message": f"Signed up {email} for {activity_name}"}
+    return {"message": f"{email} se inscribió exitosamente en {activity_name}"}
